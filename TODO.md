@@ -18,11 +18,6 @@ Ordered by priority within each area.
 
 ### Releases and CI
 
-- [ ] **Fill the GitHub Release body from the CHANGELOG.** In
-      `.github/workflows/release.yml`, use that version's `CHANGELOG.md` section
-      as the Release body instead of leaving it to the annotated-tag message
-      (which is why `v0.2.0`'s body is thin). Done when the page of the next
-      release shows its CHANGELOG section.
 - [ ] **Coverage threshold that breaks the build.** Add the JaCoCo `check` goal to
       `pom.xml` with a minimum coverage (the value is to be agreed). Done when
       the build fails if coverage drops below it.
@@ -40,6 +35,10 @@ Ordered by priority within each area.
 
 Implemented, still to be checked.
 
+- [ ] **Release body from the CHANGELOG.** `release.yml` now fills the GitHub
+      Release body with the tag's `CHANGELOG.md` section (and fails if there is
+      none). Push the next `vX.Y.Z` tag and check the release page shows that
+      section.
 - [ ] **Version shown by «About» in an installed build** (to be confirmed). «About»
       reads the version from a Maven-filtered `app.properties`. Install the
       `.msi` (or unzip the portable version) of a release and check that

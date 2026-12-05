@@ -57,4 +57,5 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 The release workflow builds the `.msi` and the portable version for Windows and
-attaches them to the GitHub Release.
+attaches them to the GitHub Release, using that version's `CHANGELOG.md` section
+as its body (the build fails if the section is missing, so write it before tagging).

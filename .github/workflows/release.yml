@@ -53,9 +53,21 @@ jobs:
         shell: pwsh
         run: Copy-Item target/dist/*.msi artefactos/
 
+      - name: Notas del Release desde el CHANGELOG
+        run: |
+          awk -v v="${{ steps.version.outputs.v }}" '
+            /^## \[/ { if (on) exit; on = (index($0, "## [" v "]") == 1); next }
+            on
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::CHANGELOG.md no tiene una sección ## [${{ steps.version.outputs.v }}]"
+            exit 1
+          fi
+
       - name: Publicar el Release
         uses: softprops/action-gh-release@v3
         with:
+          body_path: release-notes.md
           name: JavaCalcFX ${{ github.ref_name }}
           draft: false
           prerelease: ${{ startsWith(steps.version.outputs.v, '0.') }}

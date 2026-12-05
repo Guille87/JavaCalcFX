@@ -59,4 +59,6 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 El workflow de release construye el `.msi` y la versión portable para Windows y
-los adjunta al GitHub Release.
+los adjunta al GitHub Release, con la sección de esa versión del
+[`CHANGELOG.md`](../CHANGELOG.md) (el inglés) como cuerpo; el build falla si la
+sección no existe, así que escríbela antes de etiquetar.
