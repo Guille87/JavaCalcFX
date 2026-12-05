@@ -13,6 +13,8 @@ security issues, see [SECURITY.md](SECURITY.md) — do not open a public issue.
   downloaded by Maven; nothing else to install.
 - Common commands are in the [README](README.md#how-to-run); the architecture, in
   [CLAUDE.md](CLAUDE.md).
+- Open work is in [TODO.md](TODO.md); longer-term ideas are in
+  [ROADMAP.md](ROADMAP.md). Open an issue before starting anything big.
 
 ## Workflow
 

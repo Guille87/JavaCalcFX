@@ -245,7 +245,8 @@ paquete raíz (la `Application` y su catálogo de pantallas).
   - `WindowState` — persiste tamaño y posición de la ventana (probado con tests).
   - `Theme` — modo claro/oscuro (clase `dark-theme` en `styles.css`), con la
     preferencia persistida en `java.util.prefs` (probado con tests).
-  - `History` — los últimos 25 cálculos (título + resultado + fecha), persistidos
+  - `History` — los últimos cálculos (25 por defecto, configurable en la pantalla
+    de ajustes; título + resultado + fecha), persistidos
     en un subnodo de `java.util.prefs`; el resultado se recorta a 300 caracteres
     para no desbordar el límite de tamaño de las preferencias, y repetir el mismo
     cálculo solo refresca su hora (probado con tests).
@@ -277,9 +278,9 @@ JavaCalcFX/
 ├── nbactions.xml               acciones «run» / «debug» para NetBeans
 ├── LICENSE                     MIT
 ├── CLAUDE.md                   guía para agentes
-├── README.md · CONTRIBUTING.md · CHANGELOG.md · ROADMAP.md   inglés (principal)
+├── README.md · CONTRIBUTING.md · CHANGELOG.md · ROADMAP.md · TODO.md   inglés (principal)
 ├── CODE_OF_CONDUCT.md · SECURITY.md   ficheros de comunidad
-├── docs/                       *_es.md (docs en español) y capturas del README
+├── docs/                       *_es.md (docs en español), HISTORY.md / HISTORIAL.md (archivo) y capturas del README
 ├── .github/                    workflows de CI y release, badges, Dependabot y plantillas de issues
 └── src/
     ├── main/
@@ -351,7 +352,9 @@ distinto de `0` es múltiplo de `0`; por eso `isMultiple(a, 0)` es `true` solo s
 ¡Se aceptan contribuciones! Abre un *issue* o envía un *pull request*. Las
 convenciones (formato, textos, mensajes de commit, cómo añadir una calculadora,
 cómo publicar una versión) están en [`CONTRIBUTING_es.md`](CONTRIBUTING_es.md);
-los cambios de cada versión, en [`CHANGELOG_es.md`](CHANGELOG_es.md).
+los cambios de cada versión, en [`CHANGELOG_es.md`](CHANGELOG_es.md). El trabajo
+abierto está en [`TODO_es.md`](TODO_es.md) y las ideas a más largo plazo en
+[`ROADMAP_es.md`](ROADMAP_es.md).
 
 ---
 

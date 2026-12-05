@@ -240,7 +240,8 @@ package (the `Application` and its screen catalog).
   - `WindowState` — persists the window size and position (unit-tested).
   - `Theme` — light/dark mode (`dark-theme` class in `styles.css`), with the
     preference persisted in `java.util.prefs` (unit-tested).
-  - `History` — the last 25 calculations (title + result + timestamp), persisted
+  - `History` — the latest calculations (25 by default, configurable in the settings
+    screen; title + result + timestamp), persisted
     in a `java.util.prefs` subnode; the result is trimmed to 300 characters so it
     cannot overflow the preferences size limit, and repeating the same
     calculation only refreshes its timestamp (unit-tested).
@@ -273,9 +274,9 @@ JavaCalcFX/
 ├── nbactions.xml               «run» / «debug» actions for NetBeans
 ├── LICENSE                     MIT
 ├── CLAUDE.md                   guide for agents
-├── README.md · CONTRIBUTING.md · CHANGELOG.md · ROADMAP.md   English (primary)
+├── README.md · CONTRIBUTING.md · CHANGELOG.md · ROADMAP.md · TODO.md   English (primary)
 ├── CODE_OF_CONDUCT.md · SECURITY.md   community health files
-├── docs/                       *_es.md (Spanish docs) and README screenshots
+├── docs/                       *_es.md (Spanish docs), HISTORY.md / HISTORIAL.md (archive) and README screenshots
 ├── .github/                    CI and release workflows, badges, Dependabot and issue templates
 └── src/
     ├── main/
@@ -347,7 +348,8 @@ and never throws `ArithmeticException`.
 Contributions are welcome! Open an issue or send a pull request. The conventions
 (formatting, text, commit messages, how to add a calculator, how to release) are
 in [`CONTRIBUTING.md`](CONTRIBUTING.md); the changes in each version, in
-[`CHANGELOG.md`](CHANGELOG.md).
+[`CHANGELOG.md`](CHANGELOG.md). Open work is in [`TODO.md`](TODO.md) and the
+longer-term ideas in [`ROADMAP.md`](ROADMAP.md).
 
 ---
 

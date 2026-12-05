@@ -14,6 +14,9 @@ problemas de seguridad, consulta [SECURITY_es.md](SECURITY_es.md) — no abras u
   descarga Maven; no hace falta instalar nada más.
 - Comandos habituales en el [README](README_es.md#cómo-ejecutar); la
   arquitectura, en [CLAUDE.md](../CLAUDE.md).
+- El trabajo abierto está en [TODO_es.md](TODO_es.md); las ideas a más largo
+  plazo, en [ROADMAP_es.md](ROADMAP_es.md). Abre un *issue* antes de empezar algo
+  grande.
 
 ## Flujo de trabajo
 
