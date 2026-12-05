@@ -175,16 +175,24 @@ and that every parametrized value is a valid `MessageFormat` pattern.
 
 ## Docs
 
-Root `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `ROADMAP.md`, `CODE_OF_CONDUCT.md`
-and `SECURITY.md` are English (primary), each with a language-selector line linking to
-the Spanish version under `docs/` (`*_es.md`). Keep both languages of a doc in sync
-when editing. `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1 verbatim (contact
-`guillermo_amado@hotmail.es`); `SECURITY.md` is tailored and short. README screenshots live in `docs/`
-(`menu.png`, `pythagorean-theorem.png`) — from the root README the path is
-`docs/screenshots/*.png`, from `docs/README_es.md` it is `screenshots/*.png`. `ROADMAP` is a
-living document: `## Next up` (committed shortlist), `## Ideas / backlog`
-(uncommitted), `## Done` (post-`0.1.0`), and the original phases 0–6 collapsed in
-a `<details>` block — move items between sections as they progress. `CHANGELOG`
-has an `## [Unreleased]` / `## [Sin publicar]` section to keep current. Version is `0.3.0`.
-`.github/ISSUE_TEMPLATE/` has GitHub issue-form YAML (`bug_report`, `feature_request`) +
-`config.yml` (blank issues off, security link).
+Each task or idea lives in **one place only** — never repeat it across documents. Root
+docs are English (primary), each with a language-selector line linking to its Spanish
+mirror under `docs/` (`*_es.md`); keep both languages in sync when editing.
+
+| File | Holds |
+|---|---|
+| `README.md` | What the app is, features, run/install, tech, layout, links to the rest. Keep the version current. |
+| `CLAUDE.md` | This guide (English only, no mirror). |
+| `TODO.md` | **Only open work**, Trello-style: *In progress / next*, *To do* (by area, by priority) and *Tests* (implemented, still to be checked). Every task is a `- [ ]` line saying what, where and how to know it is done; **no ticked or struck-through items** — a task finished *and tested* is deleted (user-facing → `CHANGELOG.md`; otherwise, if worth remembering → `docs/HISTORY.md`). Vague items belong in the ROADMAP. |
+| `ROADMAP.md` | Medium/long-term ideas by theme, **no dates or commitments**, plus «Discarded ideas» (`- **Idea** (YYYY-MM-DD) — reason`; never deleted). An idea that becomes concrete moves to `TODO.md`. |
+| `CHANGELOG.md` | What shipped, per version ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + SemVer); `## [Unreleased]` / `## [Sin publicar]` on top. One block per type, always in the order Added → Changed → Deprecated → Removed → Fixed → Security (performance goes under Changed), written from the user's point of view. Reorder or merge old entries, never rewrite their text. |
+| `docs/HISTORY.md` (+ `HISTORIAL.md`) | Frozen archive of decisions and what used to be open work. Append only; never rewrite or delete what is there. |
+| `CONTRIBUTING.md` | Workflow and conventions. |
+
+Never delete text from a document: move it (verbatim) to `docs/HISTORY.md`. Never put
+secrets or tokens in any document. `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1
+verbatim (contact `guillermo_amado@hotmail.es`); `SECURITY.md` is tailored and short.
+README screenshots live in `docs/screenshots/` (`menu.png`, `pythagorean-theorem.png`) —
+from the root README the path is `docs/screenshots/*.png`, from `docs/README_es.md` it is
+`screenshots/*.png`. Version is `0.3.0`. `.github/ISSUE_TEMPLATE/` has GitHub issue-form
+YAML (`bug_report`, `feature_request`) + `config.yml` (blank issues off, security link).
