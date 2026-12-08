@@ -25,7 +25,8 @@ problemas de seguridad, consulta [SECURITY_es.md](SECURITY_es.md) — no abras u
 3. Ejecuta `mvn spotless:apply` (formatea con `palantir-java-format`, 120
    columnas) y luego `mvn clean test`: deben pasar todos los tests en JDK 17.
 4. Abre una *pull request*. La CI ejecuta `spotless:check` y los tests en **JDK
-   17 y 21**, y comenta la cobertura; tiene que quedar en verde.
+   17 y 21**, y comenta la cobertura; tiene que quedar en verde. El build falla si
+   la cobertura baja de los mínimos fijados en `pom.xml`.
 
 ## Convenciones
 

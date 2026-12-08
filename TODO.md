@@ -18,9 +18,6 @@ Ordered by priority within each area.
 
 ### Releases and CI
 
-- [ ] **Coverage threshold that breaks the build.** Add the JaCoCo `check` goal to
-      `pom.xml` with a minimum coverage (the value is to be agreed). Done when
-      the build fails if coverage drops below it.
 - [ ] **`-SNAPSHOT` version convention between releases.** Today the build
       version is always the last tag's. Decide and apply a `X.Y.Z-SNAPSHOT`
       scheme in `pom.xml` and describe when to flip it in

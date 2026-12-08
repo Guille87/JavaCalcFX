@@ -132,3 +132,9 @@ pasos». Plantillas deterministas y testeadas, no álgebra simbólica.
 - [x] Copiar el resultado al portapapeles (botón «Copiar» tras un cálculo).
 - [x] Historial de cálculos (`ui/History`, persistido; pantalla accesible desde
       la barra del menú, con botón «Vaciar»).
+
+## 2026-12-08 · Umbral de cobertura
+
+El build falla ahora por debajo del 90 % de instrucciones / 75 % de ramas en
+total, o del 95 % de instrucciones en `calc` (`check` de JaCoCo, en la fase
+`test`). Medido al fijarlo: 94,3 % de instrucciones, 79,5 % de ramas.

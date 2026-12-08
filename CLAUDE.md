@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Debug (attach on `localhost:8000`, JVM suspends until attached): `mvn clean javafx:run@debug`
 - Run tests: `mvn clean test` — also writes the JaCoCo coverage report to
   `target/site/jacoco/index.html`.
+  The build **fails below** 90% instruction / 75% branch coverage overall, or 95%
+  instruction coverage in `calc` (JaCoCo `check` in `pom.xml`).
 - Formatting: `mvn spotless:apply` reformats (palantir-java-format, 120 cols); `mvn
   spotless:check` verifies. Run `apply` before committing — CI fails on unformatted code.
 - Static analysis: `mvn compile spotbugs:check` (CI runs it). Effort Max, threshold
@@ -15,6 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   `VA_FORMAT_STRING_USES_NEWLINE` — UI labels need literal `\n`, not `%n`; and
   `EI_EXPOSE_REP*` — GUI classes legitimately hold their `Stage`/`StackPane`). Any *new*
   finding should be fixed, not excluded.
+- A filtered run trips the coverage check: add `-Djacoco.skip=true` to it.
 - Single test class / method: `mvn test -Dtest=FormatTest` or
   `-Dtest=FormatTest#whole_number_without_decimals`. `CalculatorTest`'s methods live in
   `@Nested` classes (`RightTriangle`, `CylinderArea`, `LeapYear`, `Factorial`, `Multiples`,

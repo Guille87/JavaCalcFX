@@ -18,9 +18,6 @@ Ordenado por prioridad dentro de cada área.
 
 ### Releases y CI
 
-- [ ] **Umbral de cobertura que rompa el build.** Añadir el objetivo `check` de
-      JaCoCo en `pom.xml` con una cobertura mínima (el valor está por acordar).
-      Hecho cuando el build falle si la cobertura baja de ese umbral.
 - [ ] **Convención de versión `-SNAPSHOT` entre releases.** Hoy la versión del
       build es siempre la del último tag. Decidir y aplicar un esquema
       `X.Y.Z-SNAPSHOT` en `pom.xml` y describir cuándo cambiarlo en
