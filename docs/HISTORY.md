@@ -130,3 +130,9 @@ steps» button. Deterministic, tested templates, not symbolic algebra.
 - [x] Copy the result to the clipboard («Copy» button after a calculation).
 - [x] Calculation history (`ui/History`, persisted; screen reachable from the
       menu bar, with a «Clear» button).
+
+## 2026-12-08 · Coverage threshold
+
+The build now fails below 90% instruction / 75% branch coverage overall, or 95%
+instruction coverage in `calc` (JaCoCo `check`, bound to the `test` phase).
+Measured when it was set: 94.3% instructions, 79.5% branches.
