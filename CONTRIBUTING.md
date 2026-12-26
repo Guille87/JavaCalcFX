@@ -50,12 +50,21 @@ argument.
 
 ## Releasing a version
 
-Bump `<version>` in `pom.xml`, move what applies from «Unreleased» to the new
-version in [`CHANGELOG.md`](CHANGELOG.md), and:
+Between releases `pom.xml` carries the *next* version with a `-SNAPSHOT` suffix
+(for example `0.4.0-SNAPSHOT`), so a development build never passes for a
+published one. To release:
 
-```bash
-git tag vX.Y.Z && git push origin vX.Y.Z
-```
+1. Drop the suffix from `<version>` in `pom.xml`, and move what applies from
+   «Unreleased» to the new version in [`CHANGELOG.md`](CHANGELOG.md). Commit.
+2. Tag that commit and push it:
+
+   ```bash
+   git tag vX.Y.Z && git push origin vX.Y.Z
+   ```
+
+3. Set `<version>` to the next `X.Y.Z-SNAPSHOT` and commit.
+
+The release fails if the version in `pom.xml` does not match the tag.
 
 The release workflow builds the `.msi` and the portable version for Windows and
 attaches them to the GitHub Release, using that version's `CHANGELOG.md` section

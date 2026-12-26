@@ -52,12 +52,22 @@ como argumento `steps`.
 
 ## Publicar una versión
 
-Sube `<version>` en `pom.xml`, mueve lo que corresponda de «Unreleased» a la
-nueva versión en [`CHANGELOG_es.md`](CHANGELOG_es.md), y:
+Entre releases, `pom.xml` lleva la versión *siguiente* con el sufijo `-SNAPSHOT`
+(por ejemplo `0.4.0-SNAPSHOT`), para que un build de desarrollo nunca pase por
+uno publicado. Para publicar:
 
-```bash
-git tag vX.Y.Z && git push origin vX.Y.Z
-```
+1. Quita el sufijo de `<version>` en `pom.xml` y mueve lo que corresponda de
+   «Unreleased» a la nueva versión en [`CHANGELOG_es.md`](CHANGELOG_es.md). Haz
+   el commit.
+2. Etiqueta ese commit y empuja la etiqueta:
+
+   ```bash
+   git tag vX.Y.Z && git push origin vX.Y.Z
+   ```
+
+3. Pon en `<version>` la siguiente `X.Y.Z-SNAPSHOT` y haz el commit.
+
+El release falla si la versión de `pom.xml` no coincide con la etiqueta.
 
 El workflow de release construye el `.msi` y la versión portable para Windows y
 los adjunta al GitHub Release, con la sección de esa versión del
