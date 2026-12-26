@@ -136,3 +136,9 @@ steps» button. Deterministic, tested templates, not symbolic algebra.
 The build now fails below 90% instruction / 75% branch coverage overall, or 95%
 instruction coverage in `calc` (JaCoCo `check`, bound to the `test` phase).
 Measured when it was set: 94.3% instructions, 79.5% branches.
+
+## 2026-12-26 · Version between releases
+
+Between releases `pom.xml` carries the next `X.Y.Z-SNAPSHOT`. `jpackage` only
+takes numeric versions, so the `dist` profile strips the suffix, and the release
+workflow fails if the pom version does not match the tag.

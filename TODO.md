@@ -18,11 +18,6 @@ Ordered by priority within each area.
 
 ### Releases and CI
 
-- [ ] **`-SNAPSHOT` version convention between releases.** Today the build
-      version is always the last tag's. Decide and apply a `X.Y.Z-SNAPSHOT`
-      scheme in `pom.xml` and describe when to flip it in
-      [CONTRIBUTING](CONTRIBUTING.md#releasing-a-version). Done when a build made
-      between two tags does not report itself as the already-released version.
 - [ ] **Linux / macOS packaging.** Extend `release.yml` beyond `windows-latest`
       (`jpackage` needs a runner of each OS, and someone able to test the result
       there). Done when a tag also attaches the artifacts of each OS that is
@@ -32,6 +27,8 @@ Ordered by priority within each area.
 
 Implemented, still to be checked.
 
+- [ ] **Version check in the release workflow.** `release.yml` now fails if
+      `pom.xml` and the tag differ. Check the step passes on the next `vX.Y.Z` tag.
 - [ ] **Release body from the CHANGELOG.** `release.yml` now fills the GitHub
       Release body with the tag's `CHANGELOG.md` section (and fails if there is
       none). Push the next `vX.Y.Z` tag and check the release page shows that

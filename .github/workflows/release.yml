@@ -31,6 +31,14 @@ jobs:
         id: version
         run: echo "v=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
+      - name: Comprobar la versión del pom
+        run: |
+          pom=$(mvn -q -B --no-transfer-progress help:evaluate -Dexpression=project.version -DforceStdout)
+          if [ "$pom" != "${{ steps.version.outputs.v }}" ]; then
+            echo "::error::pom.xml tiene la versión $pom y la etiqueta es $GITHUB_REF_NAME"
+            exit 1
+          fi
+
       - name: App-image portable
         run: >
           mvn -B --no-transfer-progress -Pdist -DskipTests

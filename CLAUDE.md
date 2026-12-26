@@ -48,8 +48,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   regenerates `.github/badges/jacoco.svg` and commits it back with `[skip ci]` (so pulling
   before a push avoids a fast-forward conflict).
 - `.github/workflows/release.yml`: pushing a tag `vX.Y.Z` builds the `.msi` + portable zip
-  on `windows-latest` and attaches them to a GitHub Release. Bump `pom.xml` `<version>`
-  then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+  on `windows-latest` and attaches them to a GitHub Release. Between releases
+  `pom.xml` holds the next `X.Y.Z-SNAPSHOT`; drop the suffix before tagging (the job fails if
+  pom and tag differ) and bump afterwards — steps in `CONTRIBUTING.md`. The `dist` profile
+  strips the suffix for `jpackage`, which only takes numeric versions.
 - Dependabot (`.github/dependabot.yml`) tracks Maven + Actions; it ignores semver-major
   bumps of `org.openjfx:*` and `org.testfx:openjfx-monocle`.
 
@@ -197,5 +199,5 @@ secrets or tokens in any document. `CODE_OF_CONDUCT.md` is the Contributor Coven
 verbatim (contact `guillermo_amado@hotmail.es`); `SECURITY.md` is tailored and short.
 README screenshots live in `docs/screenshots/` (`menu.png`, `pythagorean-theorem.png`) —
 from the root README the path is `docs/screenshots/*.png`, from `docs/README_es.md` it is
-`screenshots/*.png`. Version is `0.3.0`. `.github/ISSUE_TEMPLATE/` has GitHub issue-form
+`screenshots/*.png`. Latest release is `0.3.0` (`pom.xml` is at `0.4.0-SNAPSHOT`). `.github/ISSUE_TEMPLATE/` has GitHub issue-form
 YAML (`bug_report`, `feature_request`) + `config.yml` (blank issues off, security link).

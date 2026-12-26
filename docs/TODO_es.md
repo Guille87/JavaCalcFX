@@ -18,11 +18,6 @@ Ordenado por prioridad dentro de cada área.
 
 ### Releases y CI
 
-- [ ] **Convención de versión `-SNAPSHOT` entre releases.** Hoy la versión del
-      build es siempre la del último tag. Decidir y aplicar un esquema
-      `X.Y.Z-SNAPSHOT` en `pom.xml` y describir cuándo cambiarlo en
-      [CONTRIBUTING](CONTRIBUTING_es.md). Hecho cuando un build hecho entre dos
-      tags no se identifique como la versión ya publicada.
 - [ ] **Empaquetado para Linux / macOS.** Ampliar `release.yml` más allá de
       `windows-latest` (`jpackage` necesita un runner de cada sistema y alguien
       que pueda probar el resultado). Hecho cuando una etiqueta adjunte también
@@ -32,6 +27,9 @@ Ordenado por prioridad dentro de cada área.
 
 Implementado, falta comprobarlo.
 
+- [ ] **Comprobación de versión en el release.** `release.yml` falla ahora si
+      `pom.xml` y la etiqueta no coinciden. Comprobar que el paso pasa en la
+      próxima etiqueta `vX.Y.Z`.
 - [ ] **Cuerpo del Release desde el CHANGELOG.** `release.yml` rellena ahora el
       cuerpo del GitHub Release con la sección de `CHANGELOG.md` de la etiqueta
       (y falla si no existe). Empujar la próxima etiqueta `vX.Y.Z` y comprobar que

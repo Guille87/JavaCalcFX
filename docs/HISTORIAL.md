@@ -138,3 +138,9 @@ pasos». Plantillas deterministas y testeadas, no álgebra simbólica.
 El build falla ahora por debajo del 90 % de instrucciones / 75 % de ramas en
 total, o del 95 % de instrucciones en `calc` (`check` de JaCoCo, en la fase
 `test`). Medido al fijarlo: 94,3 % de instrucciones, 79,5 % de ramas.
+
+## 2026-12-26 · Versión entre releases
+
+Entre releases `pom.xml` lleva la siguiente `X.Y.Z-SNAPSHOT`. `jpackage` solo
+admite versiones numéricas, así que el perfil `dist` quita el sufijo, y el
+workflow de release falla si la versión del pom no coincide con la etiqueta.
